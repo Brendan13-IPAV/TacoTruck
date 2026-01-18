@@ -9,7 +9,7 @@
   function postToSheet(ev) {
     // FIX: Look up the URL right NOW, instead of at the top of the file.
     // This ensures config.js has time to load.
-    const url = (typeof TACO_CONFIG !== 'undefined') ? TACO_CONFIG.SCRIPT_URL : '';
+    const url = (typeof TACO_CONFIG !== 'undefined') ? (TACO_CONFIG.LOG_URL || TACO_CONFIG.SCRIPT_URL) : '';
 
     // If no URL found, stop.
     if (!url || /REPLACE_WITH_YOURS/.test(url)) return;

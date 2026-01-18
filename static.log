@@ -1,0 +1,8 @@
+127.0.0.1 - - [18/Jan/2026 23:18:46] "GET /ChatBot.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Jan/2026 23:18:47] "GET /tt-logger.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Jan/2026 23:18:47] "GET /config.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Jan/2026 23:18:47] "GET /topics.json HTTP/1.1" 200 -
+127.0.0.1 - - [18/Jan/2026 23:19:20] "GET /ChatBot.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Jan/2026 23:19:20] "GET /config.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Jan/2026 23:19:20] "GET /tt-logger.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Jan/2026 23:19:20] "GET /topics.json HTTP/1.1" 200 -
