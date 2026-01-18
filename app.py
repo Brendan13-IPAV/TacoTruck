@@ -10,13 +10,26 @@ CORS(app)  # This allows your HTML file to talk to this script
 # Ideally set this in your terminal: export GEMINI_API_KEY="your_key_here"
 # For a quick test, you can paste it below (but don't commit to GitHub!)
 API_KEY = os.environ.get("GEMINI_API_KEY", "PASTE_YOUR_KEY_HERE_IF_TESTING_LOCALLY")
+if not API_KEY or API_KEY == "PASTE_YOUR_KEY_HERE_IF_TESTING_LOCALLY":
+    print("Warning: No valid GEMINI_API_KEY found. Chat functionality will fail.")
+
 genai.configure(api_key=API_KEY)
 
+# Use a valid model name (e.g., gemini-1.5-flash or gemini-2.5-flash if available)
 model = genai.GenerativeModel("gemini-2.5-flash")
 
 @app.route('/chat', methods=['POST'])
 def chat():
-    data = request.json
+    # Handle both application/json and text/plain (or generic)
+    data = None
+    try:
+        data = request.get_json(force=True, silent=True)
+    except Exception:
+        pass
+
+    if not data:
+        return jsonify({"error": "Invalid JSON or Content-Type"}), 400
+
     user_text = data.get('message', '')
 
     if not user_text:
